@@ -1,0 +1,17 @@
+{
+  "name": "gym_project",
+  "version": "1.0.0",
+  "description": "Full-stack gym management application with Express and MongoDB.",
+  "main": "gym.js",
+  "scripts": {
+    "start": "node gym.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Dinesh Ajay",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "mongodb": "^6.5.0"
+  }
+}

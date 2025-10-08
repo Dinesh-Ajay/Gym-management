@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard - Kurnool Fitness Hub</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="icon" href="/assets/icon.png" type="image/png">
+</head>
+<body>
+    <div id="loader" class="loader-wrapper">
+        <img src="/assets/icon.png" alt="Loading..." class="loader-icon">
+        <p class="subtitle" style="margin-top: 1rem;">Loading Fitness Hub...</p>
+    </div>
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <h1 id="welcome-message">Welcome!</h1>
+        <p class="subtitle">Here's your fitness journey at a glance. Keep up the great work!</p>
+        
+        <div class="grid-container lg-grid-3">
+            <div id="attendance-streak-card" class="card streak-card"></div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Membership Details</h2>
+                    <p class="card-description">Your current plan and billing cycle.</p>
+                </div>
+                <div id="billing-details-content" class="card-content"></div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-header">
+                <h2 class="card-title">Your Attendance</h2>
+                <p id="calendar-main-month-title" class="card-description">October 2025</p>
+            </div>
+            <div class="card-content">
+                <div class="mini-calendar">
+                    <div class="mini-calendar-header">
+                        <button id="calendar-prev-btn" class="calendar-nav-btn">‹</button>
+                        <h3 id="calendar-month-title">October 2025</h3>
+                        <button id="calendar-next-btn" class="calendar-nav-btn">›</button>
+                    </div>
+                    <div class="mini-calendar-days-header">
+                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                    </div>
+                    <div id="member-calendar-body" class="mini-calendar-body">
+                        </div>
+                    <div class="calendar-legend">
+                        <div><span class="legend-dot present"></span> Present</div>
+                        <div><span class="legend-dot absent"></span> Absent</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="explore-workouts-section">
+            <a href="/workout" class="btn btn-primary explore-all-btn">Explore All Workouts</a>
+        </div>
+    </main>
+
+    <div id="alert-container"></div>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/members.js"></script>
+</body>
+</html>

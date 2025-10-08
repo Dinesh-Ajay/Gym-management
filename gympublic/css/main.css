@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #ffffff; --foreground: #09090b; --card: #ffffff; --card-foreground: #09090b; --primary: #3b82f6; --primary-foreground: #ffffff; --secondary: #f4f4f5; --secondary-foreground: #18181b; --muted-foreground: #71717a; --destructive: #ef4444; --destructive-foreground: #ffffff; --border: #e4e4e7; --radius: 0.5rem; --radius-sm: 0.3rem; --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05); --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--background); color: var(--foreground); line-height: 1.5; }
+.container { width: 100%; max-width: 1280px; margin: auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; font-weight: 700; } .subtitle { color: var(--muted-foreground); margin-bottom: 2rem; }
+
+/* --- LOGIN PAGE --- */
+.login-page { position: relative; display: flex; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; }
+.background-image { position: absolute; inset: 0; background-image: url('https://picsum.photos/1920/1080'); background-size: cover; z-index: -2; }
+.overlay { position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.6); z-index: -1; }
+.login-container { z-index: 1; display: flex; flex-direction: column; align-items: center; color: white; }
+.login-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.logo-icon { height: 2.5rem; width: 2.5rem; }
+.login-card { max-width: 24rem; background-color: rgba(255, 255, 255, 0.1) !important; backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.2); color: white; }
+.login-card .card-header, .login-card .card-content { padding: 1.5rem; }
+.login-card .card-title { font-size: 1.5rem; font-weight: 600; }
+.login-card .card-description { color: #d1d5db; }
+.login-card label { color: white; }
+.login-card input { color: white !important; background-color: rgba(255, 255, 255, 0.2) !important; border-color: rgba(255, 255, 255, 0.3) !important; }
+
+/* --- HEADER --- */
+.app-header { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(4px); position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); }
+.header-container { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; padding: 0.5rem 1.5rem; gap: 1rem; }
+.header-left { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.logo-icon-sm { height: 2rem; width: 2rem; }
+.header-title { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.header-center { display: flex; justify-content: center; flex-grow: 1; }
+.header-right { display: flex; align-items: center; gap: 1.5rem; flex-shrink: 0; }
+.gym-info-display, .date-time-display, .user-info { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+.gym-info-display { background-color: var(--secondary); padding: 0.5rem 1rem; border-radius: var(--radius); }
+.user-info { flex-direction: column; align-items: flex-end; }
+.user-info .role { font-size: 0.75rem; text-transform: capitalize; background-color: var(--secondary); color: var(--secondary-foreground); padding: 0.125rem 0.5rem; border-radius: var(--radius-sm); }
+
+/* --- GENERAL & LAYOUT COMPONENTS --- */
+.card { border-radius: var(--radius); border: 1px solid var(--border); background-color: var(--card); box-shadow: var(--shadow-sm); }
+.card-header { padding: 1.5rem; }
+.card-title { font-size: 1.25rem; font-weight: 600; }
+.card-description { font-size: 0.875rem; color: var(--muted-foreground); }
+.card-content { padding: 1.5rem; }
+.card-header + .card-content { padding-top: 0; }
+.form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+label { font-size: 0.875rem; font-weight: 500; }
+input, select { height: 2.5rem; width: 100%; border-radius: var(--radius); border: 1px solid var(--border); padding: 0.5rem 0.75rem; background-color: var(--background); color: var(--foreground); }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius); font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1rem; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background-color: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: none; }
+.btn-ghost:hover { background-color: var(--secondary); }
+.btn-destructive { background-color: var(--destructive); color: var(--destructive-foreground); }
+.table-wrapper { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 1rem; vertical-align: middle; border-bottom: 1px solid var(--border); }
+
+/* --- GRID CONTAINER (THIS IS THE FIX) --- */
+/* By default, the grid has one column */
+.grid-container {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr;
+}
+/* On screens wider than 1024px, it becomes a two-column grid */
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* This specific rule is for the Member dashboard, which has 3 cards */
+@media (min-width: 1024px) {
+    .lg-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* --- ADMIN DASHBOARD CALENDAR --- */
+.admin-calendar .calendar-grid-body { gap: 0.5rem; }
+.admin-calendar .calendar-day { display: flex; align-items: center; justify-content: center; height: 2.5rem; border-radius: var(--radius); border: 1px solid var(--border); position: relative; cursor: pointer; }
+.admin-calendar .calendar-day.not-in-month { visibility: hidden; }
+.admin-calendar .calendar-day.present { background-color: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.admin-calendar .calendar-day.absent { background-color: #fee2e2; color: #991b1b; border-color: #fecaca; }
+.admin-calendar .calendar-day:hover .day-actions { display: flex; }
+.day-actions { display: none; position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%); background: white; box-shadow: var(--shadow-lg); border-radius: var(--radius); padding: 0.25rem; z-index: 10; gap: 0.25rem; }
+.day-actions button { font-size: 0.75rem; padding: 0.25rem 0.5rem; }
+
+/* --- MEMBER PAGE MINI-CALENDAR --- */
+.mini-calendar { max-width: 320px; margin: auto; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+.mini-calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.mini-calendar-header h3 { font-size: 1rem; font-weight: 600; }
+.calendar-nav-btn { background: none; border: none; border-radius: 50%; width: 2rem; height: 2rem; cursor: pointer; font-size: 1.25rem; }
+.mini-calendar-days-header, .mini-calendar-body { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; text-align: center; }
+.mini-calendar-days-header { font-size: 0.75rem; color: var(--muted-foreground); margin-bottom: 0.5rem; }
+.mini-calendar-day { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; border-radius: 50%; font-size: 0.875rem; }
+.mini-calendar-day.is-empty { visibility: hidden; }
+.mini-calendar-day.present { background-color: #22c55e; color: white; }
+.mini-calendar-day.absent { background-color: #ef4444; color: white; }
+.calendar-legend { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.5rem; font-size: 0.875rem; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.5rem; }
+.legend-dot.present { background-color: #22c55e; } .legend-dot.absent { background-color: #ef4444; }
+
+/* --- OTHER STYLES (Loader, Tables, Member Page, etc.) --- */
+.loader-wrapper { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--background); z-index: 1000; transition: opacity 0.5s ease-out; }
+.loader-wrapper.hidden { opacity: 0; pointer-events: none; }
+.loader-icon { height: 3rem; width: 3rem; animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.table-wrapper { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 1rem; vertical-align: middle; border-bottom: 1px solid var(--border); }
+.modal { border: none; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+.streak-card { text-align: center; }
+.streak-number { font-size: 4rem; font-weight: 700; color: var(--primary); }
+.billing-info-item { margin-bottom: 1rem; }
+.progress-bar-container { width: 100%; background-color: var(--secondary); border-radius: 9999px; height: 0.75rem; overflow: hidden; margin-top: 1rem; }
+.progress-bar { height: 100%; background-color: var(--primary); }
+.explore-workouts-section { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 2rem; text-align: center; }
+.explore-all-btn { padding: 1rem 2.5rem; font-size: 1.1rem; font-weight: 600; text-decoration: none; }
+.all-workouts-list { display: flex; flex-direction: column; gap: 2rem; }
+.workout-list-card { padding: 1.5rem; }
+.workout-list-card-content { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 768px) { .workout-list-card-content { grid-template-columns: 3fr 2fr; } }
+.workout-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+.workout-list-price-card { background-color: var(--secondary); border-radius: var(--radius); padding: 1.5rem; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.workout-price { margin: 1rem 0; }
+.workout-price span:first-child { font-size: 3rem; font-weight: 700; }
+.workout-list-card .workout-image-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.5rem; }
+.workout-list-card .workout-gallery-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border); }
+@media (max-width: 768px) { .workout-list-card .workout-image-gallery { grid-template-columns: repeat(2, 1fr); } }
+/* --- FIX for Admin Calendar Layout --- */
+.admin-calendar .calendar-grid-header,
+.admin-calendar .calendar-grid-body {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+/* --- Alert / Toast Messages --- */
+#alert-container {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999; /* Make sure it's on top of everything */
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Space out multiple alerts */
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: var(--radius);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg); /* Add shadow to make it pop */
+    color: var(--foreground);
+    font-weight: 500;
+    opacity: 1;
+    transform: translateX(0);
+    transition: all 0.5s ease-in-out;
+}
+
+/* New class for the fade-out animation */
+.alert.hiding {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.alert-destructive {
+    border-color: var(--destructive);
+    background-color: #fff1f2; /* Light red background */
+    color: #9f1239; /* Darker red text */
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

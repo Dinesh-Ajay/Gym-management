@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --background: #ffffff; --foreground: #09090b; --card: #ffffff; --card-foreground: #09090b; --primary: #3b82f6; --primary-foreground: #ffffff; --secondary: #f4f4f5; --secondary-foreground: #18181b; --muted-foreground: #71717a; --destructive: #ef4444; --destructive-foreground: #ffffff; --border: #e4e47; --radius: 0.5rem; --radius-sm: 0.3rem; --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05); --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--background); color: var(--foreground); line-height: 1.5; }
+.container { width: 100%; max-width: 1280px; margin: auto; padding: 1.5rem; }
+h1 { font-size: 2.25rem; font-weight: 700; } .subtitle { color: var(--muted-foreground); margin-bottom: 2rem; }
+
+/* --- LOGIN PAGE STYLES --- */
+.login-page { position: relative; display: flex; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; }
+.background-image { position: absolute; inset: 0; background-image: url('/assets/gym_bg.jpg'); background-size: cover; z-index: -2; }
+.overlay { position: absolute; inset: 0; background-color: rgba(0, 0, 0, 0.6); z-index: -1; }
+.login-container { z-index: 1; display: flex; flex-direction: column; align-items: center; color: white; }
+.login-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+.logo-icon { height: 2.5rem; width: 2.5rem; }
+.login-card { max-width: 24rem; background-color: rgba(255, 255, 255, 0.1) !important; backdrop-filter: blur(10px); border-color: rgba(255, 255, 255, 0.2); color: white; }
+.login-card .card-header, .login-card .card-content { padding: 1.5rem; }
+.login-card .card-title { font-size: 1.5rem; font-weight: 600; }
+.login-card .card-description { color: #d1d5db; }
+.login-card label { color: white; }
+.login-card input, .login-card select { color: white !important; background-color: rgba(255, 255, 255, 0.2) !important; border-color: rgba(255, 255, 255, 0.3) !important; }
+.login-card select option { color: #09090b; }
+.plan-details { background-color: rgba(255, 255, 255, 0.1); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; text-align: center; }
+.plan-details h3 { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: #d1d5db; margin-bottom: 0.5rem; }
+.plan-price-display { font-size: 1.75rem; font-weight: 700; }
+.register-link-container { text-align: center; margin-top: 1.5rem; }
+.register-link { color: #d1d5db; font-size: 0.875rem; text-decoration: none; }
+.register-link:hover { color: white; text-decoration: underline; }
+
+/* --- THE HEADER STYLE YOU REQUESTED --- */
+.app-header { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(4px); position: sticky; top: 0; z-index: 40; border-bottom: 1px solid var(--border); }
+.header-container { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; padding: 0.5rem 1.5rem; gap: 1rem; }
+.header-left { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.logo-icon-sm { height: 2rem; width: 2rem; }
+.header-title { font-size: 1.25rem; font-weight: 600; margin: 0; }
+.header-center { display: flex; justify-content: center; flex-grow: 1; }
+.header-right { display: flex; align-items: center; gap: 1.5rem; flex-shrink: 0; }
+.gym-info-display, .date-time-display, .user-info { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+.gym-info-display { background-color: var(--secondary); padding: 0.5rem 1rem; border-radius: var(--radius); }
+.user-info { flex-direction: column; align-items: flex-end; }
+.user-info .role { font-size: 0.75rem; text-transform: capitalize; background-color: var(--secondary); color: var(--secondary-foreground); padding: 0.125rem 0.5rem; border-radius: var(--radius-sm); }
+
+
+/* --- YOUR ORIGINAL ALERT STYLE --- */
+#alert-container {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 350px;
+}
+.alert {
+    padding: 1rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlideUp 0.5s forwards;
+}
+.alert-destructive {
+    background-color: var(--destructive);
+    color: var(--destructive-foreground);
+}
+@keyframes fadeInSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.alert.hiding {
+    animation: fadeOutSlideDown 0.5s forwards;
+}
+@keyframes fadeOutSlideDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+
+/* --- GENERAL & LAYOUT COMPONENTS --- */
+.card { border-radius: var(--radius); border: 1px solid var(--border); background-color: var(--card); box-shadow: var(--shadow-sm); }
+.card-header { padding: 1.5rem; }
+.card-title { font-size: 1.25rem; font-weight: 600; }
+.card-description { font-size: 0.875rem; color: var(--muted-foreground); }
+.card-content { padding: 1.5rem; }
+.card-header + .card-content { padding-top: 0; }
+.form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+label { font-size: 0.875rem; font-weight: 500; }
+input, select { height: 2.5rem; width: 100%; border-radius: var(--radius); border: 1px solid var(--border); padding: 0.5rem 0.75rem; background-color: var(--background); color: var(--foreground); }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius); font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1rem; cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+.btn-primary { background-color: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-full-width { width: 100%; }
+.btn-outline-light { border-color: rgba(255,255,255,0.5); color: white; }
+.btn-outline-light:hover { background-color: rgba(255,255,255,0.1); }
+.btn-ghost { background: none; }
+.btn-ghost:hover { background-color: var(--secondary); }
+.btn-destructive { background-color: var(--destructive); color: var(--destructive-foreground); }
+
+/* --- OTHER STYLES (Unchanged) --- */
+.grid-container { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 1024px) { .grid-container { grid-template-columns: repeat(2, 1fr); } .lg-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.loader-wrapper { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--background); z-index: 1000; transition: opacity 0.5s ease-out; }
+.loader-wrapper.hidden { opacity: 0; pointer-events: none; }
+.loader-icon { height: 3rem; width: 3rem; animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.table-wrapper { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 1rem; vertical-align: middle; border-bottom: 1px solid var(--border); }
+.modal { border: none; } .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+.all-workouts-list { display: flex; flex-direction: column; gap: 2rem; }
+.workout-list-card { padding: 1.5rem; }
+.workout-list-card-content { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 768px) { .workout-list-card-content { grid-template-columns: 3fr 2fr; } }
+.workout-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+.workout-list-price-card { background-color: var(--secondary); border-radius: var(--radius); padding: 1.5rem; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.workout-price { margin: 1rem 0; }
+.workout-price span:first-child { font-size: 3rem; font-weight: 700; }
+.workout-list-card .workout-image-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 1.5rem; }
+.workout-list-card .workout-gallery-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--border); }
+@media (max-width: 768px) { .workout-list-card .workout-image-gallery { grid-template-columns: repeat(2, 1fr); } }

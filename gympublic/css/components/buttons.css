@@ -1,0 +1,49 @@
+/* gympublic/css/components/buttons.css */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-weight: 600; /* Slightly bolder */
+    padding: 0.625rem 1.25rem; /* A bit more padding */
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out; /* Smooth transition for all properties */
+}
+
+.btn:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Primary Button */
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background-color: #0d9488; /* Darker Teal 600 */
+    transform: translateY(-2px); /* Subtle lift effect */
+    box-shadow: var(--shadow-lg);
+}
+
+/* Ghost Button */
+.btn-ghost {
+    background-color: transparent;
+    color: var(--foreground);
+}
+
+.btn-ghost:hover {
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+}
+
+/* Full Width Button */
+.btn-full-width {
+    width: 100%;
+}

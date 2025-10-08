@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Dashboard - Kurnool Fitness Hub</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="icon" href="/assets/icon.png" type="image/png">
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <h1>Developer Dashboard</h1>
+        <p class="subtitle">Manage gyms and administrators.</p>
+
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Add New Gym</h2>
+                    <p class="card-description">Create a new gym location.</p>
+                </div>
+                <div class="card-content">
+                    <form id="add-gym-form" class="form">
+                        <div class="form-group">
+                            <label for="gymName">Gym Name</label>
+                            <input type="text" id="gymName" name="gymName" placeholder="E.g., Fitness Hub North" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Gym</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Add New Admin</h2>
+                    <p class="card-description">Create an admin account for a gym.</p>
+                </div>
+                <div class="card-content">
+                    <form id="add-admin-form" class="form">
+                        <div class="form-group">
+                            <label for="admin-username">Admin Username</label>
+                            <input type="text" id="admin-username" name="username" placeholder="e.g., admin_north" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gymId">Assign to Gym</label>
+                            <select id="gymId" name="gymId" required>
+                                <option value="">Select a gym</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Admin</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1;"> <div class="card-header">
+                    <h2 class="card-title">Update Admin Details</h2>
+                    <p class="card-description">Change an admin's password or re-assign their gym.</p>
+                </div>
+                <div class="card-content">
+                    <form id="update-admin-form" class="form">
+                        <div class="form-group">
+                            <label for="select-admin-to-update">Select Admin</label>
+                            <select id="select-admin-to-update" name="selectedAdmin" required>
+                                <option value="">-- Choose an admin to edit --</option>
+                            </select>
+                        </div>
+
+                        <div id="update-fields" class="form" style="display: none;">
+                            <div class="form-group">
+                                <label for="update-username">Username (Cannot be changed)</label>
+                                <input type="text" id="update-username" name="username" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="update-password">New Password (Optional)</label>
+                                <input type="password" id="update-password" name="password" placeholder="Leave blank to keep current password">
+                            </div>
+                            <div class="form-group">
+                                <label for="update-gymId">Re-assign to Gym</label>
+                                <select id="update-gymId" name="gymId" required>
+                                    <option value="">Select a gym</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <main class="container">
+        <div class="card" style="grid-column: 1 / -1;">
+            <div class="card-header">
+                <h2 class="card-title">Download Data</h2>
+                <p class="card-description">Export system information as CSV files.</p>
+            </div>
+            <div class="card-content" style="display: flex; gap: 1rem;">
+                <button id="download-gyms-csv" class="btn btn-primary">Download Gyms CSV</button>
+                <button id="download-admins-csv" class="btn btn-primary">Download Admins CSV</button>
+            </div>
+        </div>
+    </main>
+    <div id="alert-container"></div>
+    <script src="/js/ui.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dev-dashboard.js"></script>
+</body>
+</html>

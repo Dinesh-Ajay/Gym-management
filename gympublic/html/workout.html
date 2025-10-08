@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Workouts - Kurnool Fitness Hub</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="icon" href="/assets/icon.png" type="image/png">
+</head>
+<body>
+    <!-- The loader will be hidden by the JS once content is ready -->
+    <div id="loader" class="loader-wrapper">
+        <img src="/assets/icon.png" alt="Loading..." class="loader-icon">
+        <p class="subtitle" style="margin-top: 1rem;">Loading Plans...</p>
+    </div>
+
+    <!-- The header placeholder is only filled by JS if the user is logged in -->
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <!-- The JS will change this title for new customers -->
+        <h1>Explore All Workouts</h1>
+        <p class="subtitle">Find the perfect training plan to match your goals.</p>
+        
+        <!-- This container is populated by workout.js based on whether the user is a new or existing member -->
+        <div id="all-workouts-container" class="all-workouts-list">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+    </main>
+    
+    <div id="alert-container"></div>
+    <script src="/js/ui.js"></script>
+    <script src="/js/utils.js"></script> 
+    <script src="/js/auth.js"></script>
+    <script src="/js/workout.js"></script>
+</body>
+</html>

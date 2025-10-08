@@ -1,0 +1,41 @@
+/* gympublic/css/components/alerts.css */
+
+.alert {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    background-color: var(--card);
+    color: var(--foreground);
+    font-weight: 600;
+    opacity: 1;
+    transition: all 0.5s ease-in-out;
+    box-shadow: var(--shadow-lg);
+}
+
+/* For Slide-in/out animation */
+.alert.hiding {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.alert-destructive {
+    border-color: rgba(244, 63, 94, 0.4); /* border-destructive/40 */
+    color: #be123c; /* Darker Rose 700 */
+    background-color: #ffe4e6; /* Lighter Rose background */
+}
+
+/* For dynamic alerts via JS */
+#alert-container {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}

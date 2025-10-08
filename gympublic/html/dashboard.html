@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Kurnool Fitness Hub</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="icon" href="/assets/icon.png" type="image/png">
+</head>
+<body>
+    <div id="loader" class="loader-wrapper">
+        <img src="/assets/icon.png" alt="Loading..." class="loader-icon">
+        <p class="subtitle" style="margin-top: 1rem;">Loading Fitness Hub...</p>
+    </div>
+    <div id="header-placeholder"></div>
+
+    <main class="container">
+        <h1>Admin Dashboard</h1>
+        <p class="subtitle">Manage customers, attendance, and details for your gym.</p>
+
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Add New Member</h2>
+                    <p class="card-description">Enter the details for the new member.</p>
+                </div>
+                <div class="card-content">
+                    <form id="add-member-form" class="form">
+                        <div class="form-group"><label for="name">Full Name</label><input type="text" id="name" name="name" required></div>
+                        <div class="form-group"><label for="username">Username</label><input type="text" id="username" name="username" required></div>
+                        <div class="form-group"><label for="password">Password</label><input type="password" id="password" name="password" required></div>
+                        <div class="form-group"><label for="phone">Phone</label><input type="tel" id="phone" name="phone"></div>
+                        <div class="form-group"><label for="plan">Plan</label><input type="text" id="plan" name="plan" value="Default Plan" required></div>
+                        <div class="form-group"><label for="pricing">Pricing (₹/month)</label><input type="number" id="pricing" name="pricing" value="1000" required></div>
+                        <div class="date-group">
+                            <div class="form-group"><label for="startDate">Start Date</label><input type="date" id="startDate" name="startDate" required></div>
+                            <div class="form-group"><label for="endDate">End Date</label><input type="date" id="endDate" name="endDate" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Member</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Daily Attendance</h2>
+                    <p class="card-description">Mark attendance for today.</p>
+                </div>
+                <div class="card-content">
+                    <div id="attendance-list-container" class="attendance-list"></div>
+                    <button id="submit-attendance-btn" class="btn btn-primary btn-full-width" style="margin-top: 1.5rem;">Submit Attendance</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 2rem;">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 class="card-title">Member List</h2>
+                    <p class="card-description">View and manage all members in this gym.</p>
+                </div>
+                <button id="download-members-csv" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 0.5rem;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Download CSV
+                </button>
+            </div>
+            <div class="card-content">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th><th>Membership</th><th>Status</th><th>Contact</th><th class="text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <dialog id="edit-modal" class="modal">
+        <div class="modal-content card">
+             <div class="card-header"><h2 class="card-title">Edit Member</h2></div>
+             <div class="card-content">
+                <form id="edit-member-form" class="form">
+                    <input type="hidden" id="edit-member-id">
+                    <div class="form-group"><label for="edit-name">Full Name</label><input type="text" id="edit-name" name="name" required></div>
+                    <div class="form-group"><label for="edit-phone">Phone</label><input type="tel" id="edit-phone" name="phone"></div>
+                    <div class="form-group"><label for="edit-plan">Plan</label><input type="text" id="edit-plan" name="plan" required></div>
+                    <div class="form-group"><label for="edit-pricing">Pricing (₹/month)</label><input type="number" id="edit-pricing" name="pricing" required></div>
+                    <div class="date-group">
+                        <div class="form-group"><label for="edit-startDate">Start Date</label><input type="date" id="edit-startDate" name="startDate" required></div>
+                        <div class="form-group"><label for="edit-endDate">End Date</label><input type="date" id="edit-endDate" name="endDate" required></div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-ghost" id="edit-cancel-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </dialog>
+    
+    <dialog id="attendance-modal" class="modal admin-calendar">
+        <div class="modal-content card">
+            <div class="card-header" style="flex-direction: row; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 id="attendance-modal-title" class="card-title">Monthly Attendance</h2>
+                    <p id="attendance-modal-month" class="card-description">Month Year</p>
+                </div>
+                <div class="modal-nav">
+                    <button id="prev-month-btn" class="btn btn-ghost">‹</button>
+                    <button id="next-month-btn" class="btn btn-ghost">›</button>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="calendar-grid-header">
+                    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                </div>
+                <div id="calendar-grid-body" class="calendar-grid-body"></div>
+            </div>
+             <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" onclick="document.getElementById('attendance-modal').close()">Close</button>
+            </div>
+        </div>
+    </dialog>
+    
+    <div id="alert-container"></div>
+    <script src="/js/ui.js"></script>
+    <script src="/js/utils.js"></script> 
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

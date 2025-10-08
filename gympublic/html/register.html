@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Kurnool Fitness Hub</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="icon" href="/assets/icon.png" type="image/png">
+</head>
+<body>
+    <main class="login-page">
+        <div class="background-image"></div>
+        <div class="overlay"></div>
+        <div class="login-container">
+            <div class="login-header">
+                <img src="/assets/icon.png" alt="Dumbbell Icon" class="logo-icon">
+                <h1>Kurnool Fitness Hub</h1>
+            </div>
+            <div class="card login-card" style="max-width: 32rem;">
+                <div class="card-header">
+                    <h2 class="card-title">Create Your Account</h2>
+                    <p class="card-description">Complete the form below to become a member.</p>
+                </div>
+                <div class="card-content">
+                    <form id="register-form" class="form">
+                        <!-- Personal Details -->
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input id="name" name="name" type="text" placeholder="e.g., Varshath" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input id="phone" name="phone" type="tel" placeholder="e.g., 123-456-7890" required>
+                        </div>
+
+                        <!-- Gym Selection -->
+                        <div class="form-group">
+                            <label for="gymId">Choose Your Gym</label>
+                            <select id="gymId" name="gymId" required>
+                                <option value="" disabled selected>Loading gyms...</option>
+                            </select>
+                        </div>
+                        
+                        <hr style="border-color: rgba(255, 255, 255, 0.2); margin: 0.5rem 0;">
+                        <!-- Account Details -->
+                         <div class="form-group">
+                            <label for="username">Username</label>
+                            <input id="username" name="username" type="text" placeholder="Create a username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" required>
+                        </div>
+                        <hr style="border-color: rgba(255, 255, 255, 0.2); margin: 0.5rem 0;">
+                        <!-- Plan & Payment -->
+                        <div class="plan-details">
+                            <h3>Selected Plan</h3>
+                            <p id="plan-name">Loading plan...</p>
+                            <p id="plan-price" class="plan-price-display">--</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="payment-method">Payment Method</label>
+                            <select id="payment-method" name="paymentMethod" required>
+                                <option value="upi">UPI</option>
+                                <option value="credit-card">Credit Card</option>
+                                <option value="debit-card">Debit Card</option>
+                                <option value="net-banking">Net Banking</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full-width">
+                            <span>Pay & Register</span>
+                        </button>
+                    </form>
+                     <div id="error-message" class="alert alert-destructive" style="display: none; margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div id="alert-container"></div>
+    <script src="/js/ui.js"></script>
+    <!-- The broken link to utils.js has been removed. -->
+    <script src="/js/register.js"></script>
+</body>
+</html>
